@@ -1,59 +1,40 @@
-#include <string.h>
-#include <stdio.h>
-char a[31];
-int make(char a[20])
-{    int cont = 0; int  m = 0 ;
-    for (int i = 0; i < 15; i++) // 最多读15个字符
-    {
-       
-        if (a[i] >= '1' && a[i] <= '9')//读到数字1-9计数//漏掉字符‘’了
-        {   
-            m = m * 10 + a[i];
-        }
-        else if (a[i] == '.')
-        {   cont ++;//记录点数
-            if (m >= 0 && m <= 255)
-            {
-                m = 0;
-                continue;
-            }
-            else
-            {
-                return 1; // no
-            }
-        }else
-        {
-            return 1;//no//非数字非。跳出
-        }
-        
-        //结束
-        if(a[i] = 0 &&cont ==3){//判断点数是否是3
+#include<stdio.h>
+#include<string.h>
+int main(){
+    char number1[505],number2[505];
+    int number;
+    scanf("%d",&number);
+    getchar();
+    for (int i = 0; i < number; i++)
+    {   char line[1010];
+        fgets(line,1010,stdin);
+        sscanf(line,"%s %s",number1,number2);
 
-//漏洞：如果结尾是点号无法更改
-            return 0;//yes
-            
+        int len1= strlen(number1);
+        int len2= strlen(number2);
+        int output[10000]={0};
+        for (int p = 0 ;p < len1;p++  )
+        {//模拟竖式
+            for (int j = 0;j < len2 ; j++)
+            {//这里数组越界了！！！！！！
+                int mul = (number1[len1-1-p] -'0')*(number2[len2-j-1]-'0'); //数值
+                output[p+j] += mul %10;
+                output[p+j+1] += mul /10;
+            }
         }
+        for (int k = 0; k < len1 +len2; k++) {
+            if (output[k] >= 10) {
+                output[k + 1] += output[k] / 10; 
+                output[k] %= 10;                 
+            }
+        }
+      int start = len1+len2;
+        while (start > 0 && output[start] == 0) {
+            start--;
+        }
+        for (int i = start; i >= 0; i--) {
+            printf("%d", output[i]);
+        }
+        printf("\n");
     }
-    return 0;
-}
-int main()
-{
-    while (1)
-    {
-        fgets(a, 31, stdin);
-        if ( 0 == strcmp(a, "End of file\0"))//strcmp返回值错误
-        {
-            break;
-        }
-        if (make(a) == 1)
-        {
-            printf("NO\n");
-        }
-        else
-        {
-            printf("YES\n");
-        }
-    }
-
-    return 0;
 }

@@ -1,10 +1,7 @@
 #include <stdio.h>
 #include <math.h>
-int main()
+int judge(int n)
 {
-    int n;
-    scanf("%d", &n); // 有n组数据
-
     for (int i = 0; i < n; i++)
     {
         int statue = 0;
@@ -12,7 +9,7 @@ int main()
         scanf("%d", &x);
         if (x <= 1)
         {
-            statue = 1;
+            return 1;
         }
         // 单独排除小于等于 1 的数
         if (x >= 4)
@@ -21,22 +18,28 @@ int main()
             {
                 if (x % j == 0)
                 {
-                    statue = 1;
-                    break;
+                    return 1;
                 }
             }
         } // 试除法
-        if (statue == 1)
-        {
-            printf("no\n");
-        }
-        else
-        {
-            printf("yes\n");
-        }
+        
     }
-
     return 0;
 }
+int main()
+{
+    int n;
+    scanf("%d", &n); // 有n组数据
+    int statue = 0;
+    statue = judge(n);
+    if (statue == 1)
+    {
+        printf("no\n");
+    }
+    else
+    {
+        printf("yes\n");
+    }
+}
 
-//使用标记变量的思想
+// 使用标记变量的思想
