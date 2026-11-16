@@ -1,59 +1,66 @@
-#include <string.h>
 #include <stdio.h>
-char a[31];
-int make(char a[20])
-{    int cont = 0; int  m = 0 ;
-    for (int i = 0; i < 15; i++) // 最多读15个字符
-    {
-       
-        if (a[i] >= '1' && a[i] <= '9')//读到数字1-9计数//漏掉字符‘’了
-        {   
-            m = m * 10 + a[i];
+#include <string.h>
+char word[30000][30] = {0};
+int wlodcount[30000], n = 0;
+
+void arrange(int n)
+{
+    for (int i = 1; i < n; i++)
+    { // 从后往前比较
+        char temp[30];
+        int tempCount = wlodcount[i];
+
+        strcpy(temp, word[i]);
+
+        int j = i - 1;
+
+        while (j >= 0 && strcmp(word[j], temp) > 0)
+        {
+            strcpy(word[j + 1], word[j]);
+            wlodcount[j + 1] = wlodcount[j];
+            j--; // 从后往前插入排序
         }
-        else if (a[i] == '.')
-        {   cont ++;//记录点数
-            if (m >= 0 && m <= 255)
+
+        strcpy(word[j + 1], temp);
+        wlodcount[j + 1] = tempCount;
+    }
+}
+
+int main()
+{
+    char temp[30] = {0};
+    while (scanf("%29s", temp) == 1)
+    {
+        int sit;
+        for (int i = 0;; i++)
+        {
+
+            sit = strcmp(word[i], temp); // 排序
+
+            if (word[i][0] == '\0')
             {
-                m = 0;
-                continue;
+                strcpy(word[i], temp);
+                wlodcount[i ] = 1;
+                n++;
+                break;
+            }
+            else if (sit == 0)
+            {
+                wlodcount[i]++;
+                break;
             }
             else
             {
-                return 1; // no
+                arrange(n);
             }
-        }else
-        {
-            return 1;//no//非数字非。跳出
         }
-        
-        //结束
-        if(a[i] = 0 &&cont ==3){//判断点数是否是3
 
-//漏洞：如果结尾是点号无法更改
-            return 0;//yes
-            
-        }
-    }
-    return 0;
-}
-int main()
-{
-    while (1)
+    } // 输入和处理
+
+    for (int o = 0;o < n; o++)
     {
-        fgets(a, 31, stdin);
-        if ( 0 == strcmp(a, "End of file\0"))//strcmp返回值错误
-        {
-            break;
-        }
-        if (make(a) == 1)
-        {
-            printf("NO\n");
-        }
-        else
-        {
-            printf("YES\n");
-        }
-    }
+        printf("%s %d\n", word, wlodcount);
+    } // 输出
 
     return 0;
 }
