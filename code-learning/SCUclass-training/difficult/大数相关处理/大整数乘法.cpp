@@ -26,7 +26,7 @@ int main(){
             if (output[k] >= 10) {
                 output[k + 1] += output[k] / 10; 
                 output[k] %= 10;                 
-            }
+            }//处理10以上的问题（集体处理进位）
         }
       int start = len1+len2;
         while (start > 0 && output[start] == 0) {
@@ -38,3 +38,14 @@ int main(){
         printf("\n");
     }
 }
+
+//离散卷积
+/*
+正序
+倒序
+对应位相乘求和，
+
+傅里叶变换（离散）DFT FFT
+
+
+*/

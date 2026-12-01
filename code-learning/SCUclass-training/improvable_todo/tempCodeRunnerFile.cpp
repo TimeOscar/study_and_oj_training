@@ -1,40 +1,88 @@
-#include<stdio.h>
-#include<string.h>
-int main(){
-    char number1[505],number2[505];
-    int number;
-    scanf("%d",&number);
-    getchar();
-    for (int i = 0; i < number; i++)
-    {   char line[1010];
-        fgets(line,1010,stdin);
-        sscanf(line,"%s %s",number1,number2);
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+// 读取语句的函数
+int main()
+{
+    char words[1000][30];
+    int wc[1000] = {0}, count = 0;
+    char line[1000];
+    while (fgets(line, 1000, stdin) != NULL)
+    {
+        char word[30];
+        int stage = 1;
+        int i = 0, step = 0;
+        for (; line[i] != '\0';)
+        {   if (isalpha(line[i]))
+        {
+            if (isupper(line[i]))
+            {
+                word[step++] = line[i] - 'A' + 'a';
+            }
+            else
+            {
+                word[step++] = line[i];
+            }    
+        }
+            if (isalpha(line[i])) // 我没有把判定和输出拆开，卡了
+            {
+                if (stage == 1)
+                {
+                    i++;
+                }
+                else // 进入单词
+                {
+                    i++;
+                    stage = 1;
+                }
+            }
+            else
+            { // 非单词
+                if (stage == 0)
+                {
+                    i++;
+                }
+                else
+                {                     // end of word
+                    word[step] = '\0'; // 不用清空word数组的原因
+                    int j = 0;
+                    for (; j < count; j++)
+                    {
+                        if (strcmp(words[j], word) == 0)
+                        {
+                            wc[j] += 1;
+                            break;
+                        }
+                    }
+                    if (j >= count)
+                    {
+                        strcpy(words[j], word);
+                        wc[j] = 1;
+                        count++;
+                    }
+                    stage = 0;
+                    step = 0;
+                    i++;
+                }
+            }
+        }
+    } // 存入完成
 
-        int len1= strlen(number1);
-        int len2= strlen(number2);
-        int output[10000]={0};
-        for (int p = 0 ;p < len1;p++  )
-        {//模拟竖式
-            for (int j = 0;j < len2 ; j++)
-            {//这里数组越界了！！！！！！
-                int mul = (number1[len1-1-p] -'0')*(number2[len2-j-1]-'0'); //数值
-                output[p+j] += mul %10;
-                output[p+j+1] += mul /10;
-            }
+    for (int i = 0; i < count; i++)
+    {
+        char temp[30];
+        int tc = wc[i];
+        strcpy(temp, words[i]);
+        int j = i - 1;
+        while (j>0&&strcmp(temp, words[j]) > 0)
+        {
+            strcpy(words[j + 1], words[j]);
+            wc[j + 1] = wc[j];
+            j--;
         }
-        for (int k = 0; k < len1 +len2; k++) {
-            if (output[k] >= 10) {
-                output[k + 1] += output[k] / 10; 
-                output[k] %= 10;                 
-            }
-        }
-      int start = len1+len2;
-        while (start > 0 && output[start] == 0) {
-            start--;
-        }
-        for (int i = start; i >= 0; i--) {
-            printf("%d", output[i]);
-        }
-        printf("\n");
+        strcpy(words[j], temp);
+        wc[j] = tc;//之前这里越界了
     }
+    printf("%s %d", words[0], wc[0]);
+    return 0;
 }

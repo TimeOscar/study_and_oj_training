@@ -65,7 +65,8 @@ int main() {
 
 		// 将前面比 ts 大的单词依次右移，为 ts 腾出插入位置。
 		int j = i - 1;
-		while (j >= 0 && strcmp(words[j], ts) > 0) {//！！！！！对strcmp的理解，它是从第一个字符数开始一个一个比较，如果不一样返回ASC2码的差值。
+		while (j >= 0 && strcmp(words[j], ts) > 0) {
+			//strcmp的理解，它是从第一个字符数开始一个一个比较，如果不一样返回ASC2码的差值。
 			
 			strcpy(words[j + 1], words[j]);
 			wc[j + 1] = wc[j];
