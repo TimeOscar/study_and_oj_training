@@ -1,88 +1,59 @@
-#include <stdio.h>
-#include <ctype.h>
 #include <string.h>
-// 读取语句的函数
+#include <stdio.h>
+char a[31];
+int make(char a[20])
+{    int cont = 0; int  m = 0 ;
+    for (int i = 0; i < 15; i++) // 最多读15个字符
+    {
+       
+        if (a[i] >= '1' && a[i] <= '9')//读到数字1-9计数//漏掉字符‘’了
+        {   
+            m = m * 10 + a[i];
+        }
+        else if (a[i] == '.')
+        {   cont ++;//记录点数
+            if (m >= 0 && m <= 255)
+            {
+                m = 0;
+                continue;
+            }
+            else
+            {
+                return 1; // no
+            }
+        }else
+        {
+            return 1;//no//非数字非。跳出
+        }
+        
+        //结束
+        if(a[i] = 0 &&cont ==3){//判断点数是否是3
+
+//漏洞：如果结尾是点号无法更改
+            return 0;//yes
+            
+        }
+    }
+    return 0;
+}
 int main()
 {
-    char words[1000][30];
-    int wc[1000] = {0}, count = 0;
-    char line[1000];
-    while (fgets(line, 1000, stdin) != NULL)
+    while (1)
     {
-        char word[30];
-        int stage = 1;
-        int i = 0, step = 0;
-        for (; line[i] != '\0';)
-        {   if (isalpha(line[i]))
+        fgets(a, 31, stdin);
+        if ( 0 == strcmp(a, "End of file\0"))//strcmp返回值错误
         {
-            if (isupper(line[i]))
-            {
-                word[step++] = line[i] - 'A' + 'a';
-            }
-            else
-            {
-                word[step++] = line[i];
-            }    
+            break;
         }
-            if (isalpha(line[i])) // 我没有把判定和输出拆开，卡了
-            {
-                if (stage == 1)
-                {
-                    i++;
-                }
-                else // 进入单词
-                {
-                    i++;
-                    stage = 1;
-                }
-            }
-            else
-            { // 非单词
-                if (stage == 0)
-                {
-                    i++;
-                }
-                else
-                {                     // end of word
-                    word[step] = '\0'; // 不用清空word数组的原因
-                    int j = 0;
-                    for (; j < count; j++)
-                    {
-                        if (strcmp(words[j], word) == 0)
-                        {
-                            wc[j] += 1;
-                            break;
-                        }
-                    }
-                    if (j >= count)
-                    {
-                        strcpy(words[j], word);
-                        wc[j] = 1;
-                        count++;
-                    }
-                    stage = 0;
-                    step = 0;
-                    i++;
-                }
-            }
-        }
-    } // 存入完成
-
-    for (int i = 0; i < count; i++)
-    {
-        char temp[30];
-        int tc = wc[i];
-        strcpy(temp, words[i]);
-        int j = i - 1;
-        while (j>0&&strcmp(temp, words[j]) > 0)
+        if (make(a) == 1)
         {
-            strcpy(words[j + 1], words[j]);
-            wc[j + 1] = wc[j];
-            j--;
+            printf("NO\n");
         }
-        strcpy(words[j], temp);
-        wc[j] = tc;//之前这里越界了
+        else
+        {
+            printf("YES\n");
+        }
     }
-    printf("%s %d", words[0], wc[0]);
+
     return 0;
 }
