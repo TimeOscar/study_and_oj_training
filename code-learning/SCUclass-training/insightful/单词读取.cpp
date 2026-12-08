@@ -56,7 +56,8 @@ int main()
 
     for (int o = 0; o < n; o++)
     {
-        printf("%s %d\n", word[o], wlodcount[o]); // 错误：漏掉下标o
+        printf("%s %d\n", word[o], wlodcount[o]); 
+        // 错误：漏掉下标o
     } // 输出
 
     return 0;

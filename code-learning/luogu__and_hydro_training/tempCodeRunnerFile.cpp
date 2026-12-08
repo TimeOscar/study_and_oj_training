@@ -1,32 +1,22 @@
-#include<bits/stdc++.h>
+#include<stdio.h>
 int main(){
-    int a, b, c, n ;
-    scanf("%d",&n  );
-    for (int i = 0; i < n; i++)
+    double a;
+    scanf("%d",&a );
+    int money =0;
+    if (a<=150)
     {
-        scanf("%d%d%d", &a,&b,&c);
-        int integ;
-        integ =  a/b;
-        int temp = a % b;
-        int result= 0 ;
-        printf("%d.",integ);
-        for (int j = c ; j >1; j--)
-        { 
-           
-            temp= temp*10;
-             result = temp /b ;
-            temp = temp %b ;
-            printf("%d",result);
-        }//小数部分（去掉最后一位）
-        if (result>=5)
-        {
-            printf("%d",result + 1);
-        }else{
-            printf("%d",result);
-        }
-        
-
+        money = a*0.4463;
     }
+    if (a>150&&a<=400)
+    {
+        money = 150*0.4463+(a-150)*0.4663;
+    }
+    if (a>400)
+    {
+        money = 150*0.4463+150*0.4663+(a-300)*0.5663;
+    }
+    printf("%lf",money);
+    
     
     return 0;
 }
