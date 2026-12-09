@@ -1,21 +1,30 @@
 #include<stdio.h>
 int main(){
-    double a;
-    scanf("%d",&a );
-    int money =0;
-    if (a<=150)
+    int n;
+    scanf("%d",&n);
+    int num=0;
+    for (int i = 0; i < n; i++)
     {
-        money = a*0.4463;
+        for (int j = 0; j < n; j++)
+        {
+            printf("%02d",i*4+j+1);
+        }
+        printf("\n");
     }
-    if (a>150&&a<=400)
+    printf("\n");
+    int num2=1;
+    for (int i = 0; i < n; i++)
     {
-        money = 150*0.4463+(a-150)*0.4663;
+        for (int j = n-i-2; j >=0; j--)
+        {
+            printf("  ");
+        }
+        for (int j = -1; j < i; j++)
+        {
+            printf("%02d",num2++);
+        }
+        printf("\n");
     }
-    if (a>400)
-    {
-        money = 150*0.4463+150*0.4663+(a-300)*0.5663;
-    }
-    printf("%lf",money);
     
     
     return 0;

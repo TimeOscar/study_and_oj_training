@@ -323,3 +323,4 @@ char *itos(int n ){
 .c-->.o--->.exe
 make 作为工具通过makefile指定的规则（依赖）来执行
 （学习makefile文件）
+

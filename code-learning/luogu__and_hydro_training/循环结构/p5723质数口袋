@@ -1,0 +1,28 @@
+#include<stdio.h>
+int main(){
+    int n,is_prime[10005]={0};
+    scanf("%d",&n);
+    for (int i = 2; i*i <= 10000; i++)
+    {
+        int temp=i*2;
+        while (temp<=10000)
+        {
+            is_prime[temp]=1;
+            temp+=i;
+        }
+    }//素数筛
+    int count =0,num=0;
+    for (int i = 2; i < n; i++)
+    {
+        if (is_prime[i]==0)
+        {
+            count+=i;
+            if (count<=n)
+            {num++;
+             printf("%d\n",i);   
+            }else{break;}
+        }
+    }
+    printf("%d",num);  
+    return 0;
+}
