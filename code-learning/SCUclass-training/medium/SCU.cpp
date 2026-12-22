@@ -1,5 +1,4 @@
 #include<stdio.h>
-
 int main(){
     int x[3],y[3],z[3],r[2];
     for (int i = 0; i < 2; i++)
